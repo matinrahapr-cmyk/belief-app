@@ -58,7 +58,7 @@ export function Home() {
       <div style={{ position: 'relative', width: 346, maxWidth: '100%', height: 300, alignSelf: 'center' }}>
         <div style={{ position: 'absolute', top: 0, left: '50%', marginLeft: -125, width: 250, height: 250, borderRadius: '50%', padding: 9, background: 'linear-gradient(145deg,#E8D29C,#C9A65E 55%,#9A6B1F)', boxShadow: '0 10px 22px rgba(20,20,20,.18),inset 0 1px 1px rgba(255,255,255,.6)' }}>
           <div style={{ position: 'relative', width: '100%', height: '100%', borderRadius: '50%', overflow: 'hidden', background: '#D8D7D3' }}>
-            <img src="/img/compass.jpg" alt="قطب‌نمای سیاه و طلایی" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+            <img src={import.meta.env.BASE_URL + "img/compass.jpg"} alt="قطب‌نمای سیاه و طلایی" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
             <span aria-hidden="true" style={{ position: 'absolute', inset: 0, borderRadius: '50%', boxShadow: 'inset 8px 10px 18px rgba(20,20,20,.45),inset -6px -6px 14px rgba(255,255,255,.35)' }} />
           </div>
         </div>

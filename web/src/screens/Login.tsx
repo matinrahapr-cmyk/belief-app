@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { api, ApiError, errorText, setToken } from '../api'
+import { isDemo } from '../demo'
 
 export function Login({ onDone }: { onDone: () => void }) {
   const [phone, setPhone] = useState('')
@@ -22,7 +23,7 @@ export function Login({ onDone }: { onDone: () => void }) {
   return (
     <div className="screen" style={{ background: '#F1F1EF', color: '#151515', padding: '40px 24px', gap: 18, justifyContent: 'center' }}>
       <div style={{ alignSelf: 'center', width: 200, height: 200, borderRadius: '50%', padding: 8, background: 'linear-gradient(145deg,#E8D29C,#C9A65E 55%,#9A6B1F)', boxShadow: '0 10px 22px rgba(20,20,20,.18)' }}>
-        <img src="/img/compass.jpg" alt="" style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover', display: 'block' }} />
+        <img src={import.meta.env.BASE_URL + "img/compass.jpg"} alt="" style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover', display: 'block' }} />
       </div>
       <h1 style={{ margin: 0, fontSize: 26, fontWeight: 800, textAlign: 'center' }}>مهندسی سیستم باورها</h1>
       <p style={{ margin: 0, textAlign: 'center', color: '#5B5B58', lineHeight: 1.7 }}>
@@ -44,6 +45,7 @@ export function Login({ onDone }: { onDone: () => void }) {
           <button type="button" onClick={() => { setStep('phone'); setCode('') }} style={{ border: 'none', background: 'none', color: '#5B5B58', minHeight: 44 }}>تغییر شماره</button>
         </form>
       )}
+      {isDemo && <p style={{ margin: 0, textAlign: 'center', fontSize: 13, background: '#E4E3DF', borderRadius: 12, padding: 10 }}>نسخهٔ نمایشی: هر شمارهٔ موبایلی بزن، کد ورود ۱۲۳۴۵ است.</p>}
       {err && <p role="alert" style={{ margin: 0, color: '#9A3B2E', textAlign: 'center' }}>{err}</p>}
       <p style={{ margin: 0, fontSize: 12, color: '#5B5B58', textAlign: 'center', lineHeight: 1.7 }}>
         این دوره آموزشی است و جایگزین درمان نیست. اگر حالت خوب نیست، با اورژانس اجتماعی ۱۲۳ یا صدای مشاور ۱۴۸۰ تماس بگیر.

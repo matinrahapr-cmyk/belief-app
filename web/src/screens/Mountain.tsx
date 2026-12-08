@@ -57,7 +57,7 @@ export function Mountain() {
 
       <div style={{ position: 'relative', flexGrow: 1, minHeight: 380, marginTop: 8 }}>
         <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
-          <img src="/img/night-mountain.jpg" alt="رشته‌کوه برفی در شب" style={{ position: 'absolute', top: -107, left: '50%', marginLeft: -195, width: 390, height: 771 }} />
+          <img src={import.meta.env.BASE_URL + "img/night-mountain.jpg"} alt="رشته‌کوه برفی در شب" style={{ position: 'absolute', top: -107, left: '50%', marginLeft: -195, width: 390, height: 771 }} />
           <span aria-hidden="true" style={{ position: 'absolute', inset: '0 0 auto 0', height: 40, background: 'linear-gradient(#04131C,rgba(4,19,28,0))' }} />
           <span aria-hidden="true" style={{ position: 'absolute', inset: 'auto 0 0 0', height: 90, background: 'linear-gradient(rgba(10,34,40,0),#0A2228)' }} />
           <svg aria-hidden="true" viewBox="0 0 390 412" width="390" height="412" style={{ position: 'absolute', top: 0, left: '50%', marginLeft: -195, overflow: 'visible' }}>

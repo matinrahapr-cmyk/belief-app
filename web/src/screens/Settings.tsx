@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useApp } from '../App'
 import { exportJson, useData, wipe } from '../store'
 import { fa } from '../fa'
+import { demoExpireTrial, isDemo } from '../demo'
 
 export function Settings() {
   const { signOut } = useApp()
@@ -25,6 +26,7 @@ export function Settings() {
       {!confirm
         ? <button style={{ ...row, color: '#9A3B2E' }} onClick={() => setConfirm(true)}>پاک کردن همهٔ نوشته‌ها از این گوشی</button>
         : <button style={{ ...row, background: '#9A3B2E', color: '#fff' }} onClick={() => { wipe(); setConfirm(false) }}>مطمئنم، پاک کن (برگشت‌پذیر نیست)</button>}
+      {isDemo && <button style={row} onClick={() => { demoExpireTrial(); location.hash = '/'; location.reload() }}>نمایشی: تمام کردن دورهٔ رایگان</button>}
       <p style={{ marginTop: 'auto', fontSize: 12, color: '#5B5B58', lineHeight: 1.7 }}>اگر حالت خوب نیست، با اورژانس اجتماعی ۱۲۳ یا صدای مشاور ۱۴۸۰ تماس بگیر.</p>
     </div>
   )

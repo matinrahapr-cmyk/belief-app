@@ -55,7 +55,7 @@ export function Court() {
   return (
     <div className="screen" style={{ background: '#E7E1D9', color: ink }}>
       <div style={{ position: 'relative', height: 260, flex: 'none' }}>
-        <img src="/img/hand-scales.jpg" alt="دستی که ترازوی برنجی را نگه داشته" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 58%' }} />
+        <img src={import.meta.env.BASE_URL + "img/hand-scales.jpg"} alt="دستی که ترازوی برنجی را نگه داشته" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 58%' }} />
         <span aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(rgba(231,225,217,.55),rgba(231,225,217,0) 25%,rgba(231,225,217,0) 70%,#E7E1D9)' }} />
         <div className="topbar" style={{ position: 'relative' }}>
           <a className="iconbtn" href="#/" aria-label="بازگشت به اتاق فرمان">

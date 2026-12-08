@@ -10,7 +10,8 @@ export function Subscribe() {
   const [err, setErr] = useState('')
   const result = new URLSearchParams(location.hash.split('?')[1] || '').get('result')
 
-  useEffect(() => { api.plans().then(r => setPlans(r.plans)).catch(() => setErr('اتصال برقرار نشد.')); if (result) refresh() }, [])
+  useEffect(() => { api.plans().then(r => setPlans(r.plans)).catch(() => setErr('اتصال برقرار نشد.')) }, [])
+  useEffect(() => { if (result) { refresh(); setBusy('') } }, [result])
 
   async function buy(code: string) {
     setBusy(code); setErr('')

@@ -1,3 +1,5 @@
+import { demoCall, isDemo } from './demo'
+
 const TOKEN = 'belief.token'
 
 export type Access = { state: 'trial' | 'subscribed' | 'expired' | 'blocked'; access_until: number; trial_ends_at: number; days_left: number }
@@ -14,6 +16,9 @@ export const setToken = (t: string | null) => (t ? localStorage.setItem(TOKEN, t
 export class ApiError extends Error { constructor(public status: number, public code: string) { super(code) } }
 
 async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
+  if (isDemo) {
+    try { return (await demoCall(path, init)) as T } catch (e) { const x = e as { status: number; code: string }; throw new ApiError(x.status, x.code) }
+  }
   const headers: Record<string, string> = { 'Content-Type': 'application/json' }
   const t = getToken()
   if (t) headers.Authorization = 'Bearer ' + t
