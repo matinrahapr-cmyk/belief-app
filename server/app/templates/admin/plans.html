@@ -1,0 +1,11 @@
+{% extends "admin/base.html" %}{% block body %}
+<h2>پلن‌های اشتراک</h2>
+<form method="post" class="card"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><table>
+<tr><th>عنوان</th><th>روز</th><th>قیمت (ریال)</th><th>فعال</th></tr>
+{% for p in plans %}<tr>
+<td><input name="title_{{ p.id }}" value="{{ p.title }}"></td>
+<td><input name="days_{{ p.id }}" type="number" value="{{ p.days }}" style="width:90px"></td>
+<td><input name="price_{{ p.id }}" type="number" value="{{ p.price_rial }}"></td>
+<td><input name="active_{{ p.id }}" type="checkbox" {{ 'checked' if p.active }}></td></tr>{% endfor %}
+</table><p><button>ذخیره</button></p></form>
+{% endblock %}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پنل مدیریت</title>
+<style>
+:root{--bg:#0E2A33;--card:#133844;--ink:#E7F0EF;--muted:#9FB8B8;--accent:#3E7376;--line:#24505C;--bad:#C0605A}
+*{box-sizing:border-box}body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+a{color:#9ED3CF}nav{display:flex;gap:16px;align-items:center;padding:12px 20px;background:#0A2128;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav b{margin-left:auto}main{max-width:1100px;margin:24px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+input,textarea,select{background:#0A2128;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+textarea{width:100%;min-height:220px}button,.btn{background:linear-gradient(180deg,#3E7376,#0E3E4A);color:#DDEEEE;border:0;border-radius:8px;padding:8px 16px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.stats .card b{display:block;font-size:26px}
+.flash{background:#24505C;padding:10px 14px;border-radius:8px;margin-bottom:12px}.muted{color:var(--muted)}
+.tag{padding:2px 8px;border-radius:99px;font-size:12px;background:var(--line)}.tag.trial{background:#5B6B2E}.tag.subscribed{background:#2E6B4F}.tag.expired,.tag.blocked{background:var(--bad)}
+label{display:block;margin:8px 0 4px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+</style>
+</head>
+<body>
+{% if admin_user %}
+<nav>
+  <a href="{{ url_for('admin.dashboard') }}">داشبورد</a>
+  <a href="{{ url_for('admin.users') }}">مشترکین</a>
+  <a href="{{ url_for('admin.payments') }}">پرداخت‌ها</a>
+  <a href="{{ url_for('admin.course') }}">دروس</a>
+  <a href="{{ url_for('admin.plans') }}">پلن‌ها</a>
+  <a href="{{ url_for('admin.audit_log') }}">گزارش تغییرات</a>
+  <b>{{ admin_user }}</b>
+  <form method="post" action="{{ url_for('admin.logout') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button>خروج</button></form>
+</nav>
+{% endif %}
+<main>
+{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+{% block body %}{% endblock %}
+</main>
+</body></html>

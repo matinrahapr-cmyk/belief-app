@@ -1,0 +1,12 @@
+{% extends "admin/base.html" %}{% block body %}
+<h2>مشترکین</h2>
+<form class="row"><input name="q" value="{{ q }}" placeholder="جست‌وجوی شماره"><button>جست‌وجو</button></form>
+<div class="card"><table>
+<tr><th>شماره</th><th>وضعیت</th><th>دسترسی تا</th><th>ثبت‌نام</th></tr>
+{% for u in users %}
+<tr><td><a href="{{ url_for('admin.user_detail', uid=u.id) }}">{{ u.phone }}</a></td>
+<td><span class="tag {{ u.state }}">{{ {'trial':'رایگان','subscribed':'مشترک','expired':'منقضی','blocked':'مسدود'}[u.state] }}</span></td>
+<td>{{ fmt_date(u.access_until) }}</td><td>{{ fmt_date(u.created_at) }}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">کاربری نیست.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

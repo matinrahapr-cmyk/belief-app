@@ -1,0 +1,16 @@
+# secrets and data
+.env
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+server/var/
+server/var-dev/
+# build and tooling
+node_modules/
+web/dist/
+web/dev-dist/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store

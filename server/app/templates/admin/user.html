@@ -1,0 +1,23 @@
+{% extends "admin/base.html" %}{% block body %}
+<h2>{{ u.phone }} <span class="tag {{ st.state }}">{{ {'trial':'رایگان','subscribed':'مشترک','expired':'منقضی','blocked':'مسدود'}[st.state] }}</span></h2>
+<div class="card">
+<p>ثبت‌نام: {{ fmt_date(u.created_at) }} · پایان دورهٔ رایگان: {{ fmt_date(u.trial_ends_at) }} · دسترسی تا: {{ fmt_date(st.access_until) }}</p>
+<form method="post" action="{{ url_for('admin.user_grant', uid=u.id) }}" class="row">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<div><label>افزودن روز</label><input name="days" type="number" min="1" max="3650" value="30"></div>
+<div><label>توضیح</label><input name="note" placeholder="مثلاً هدیه یا جبران قطعی"></div>
+<button>افزودن</button></form>
+<form method="post" action="{{ url_for('admin.user_block', uid=u.id) }}" style="margin-top:12px">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<input type="hidden" name="blocked" value="{{ 0 if u.blocked else 1 }}">
+<button>{{ 'رفع مسدودی' if u.blocked else 'مسدود کردن' }}</button></form>
+</div>
+<h3>پرداخت‌ها</h3><div class="card"><table>
+<tr><th>تاریخ</th><th>پلن</th><th>مبلغ (ریال)</th><th>وضعیت</th><th>کد پیگیری</th></tr>
+{% for p in pays %}<tr><td>{{ fmt_date(p.created_at) }}</td><td>{{ p.plan }}</td><td>{{ fmt_rial(p.amount_rial) }}</td><td>{{ p.status }}</td><td>{{ p.ref_id or '—' }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">پرداختی نیست.</td></tr>{% endfor %}</table></div>
+<h3>دوره‌های دسترسی</h3><div class="card"><table>
+<tr><th>منبع</th><th>از</th><th>تا</th><th>توضیح</th></tr>
+{% for s in subs %}<tr><td>{{ s.source }}</td><td>{{ fmt_date(s.starts_at) }}</td><td>{{ fmt_date(s.ends_at) }}</td><td>{{ s.note }}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">فقط دورهٔ رایگان.</td></tr>{% endfor %}</table></div>
+{% endblock %}

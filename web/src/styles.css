@@ -1,0 +1,22 @@
+* { box-sizing: border-box }
+html, body { margin: 0; background: #0b1d24 }
+body { font-family: Vazirmatn, Tahoma, sans-serif; font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent }
+#root { max-width: 440px; min-height: 100dvh; margin: 0 auto; position: relative; overflow-x: hidden }
+button, textarea, input { font-family: inherit }
+button { cursor: pointer }
+button:focus-visible, a:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+a { color: inherit }
+.screen { min-height: 100dvh; display: flex; flex-direction: column }
+.cta { width: 100%; height: 56px; border: none; border-radius: 9999px; background: linear-gradient(180deg, #3E7376, #0E3E4A);
+  color: #DDEEEE; font-size: 16px; font-weight: 700; box-shadow: 0 6px 12px rgba(20,20,20,.35), inset 0 1px 1px rgba(255,255,255,.18);
+  transition: filter 160ms cubic-bezier(.22,1,.36,1) }
+.cta:hover { filter: brightness(1.15) } .cta:disabled { opacity: .5; cursor: default }
+.cta:active { transform: translateY(1px) }
+.well { padding: 7px; border-radius: 9999px; background: #E4E3DF; box-shadow: inset 4px 4px 10px rgba(90,90,86,.35), inset -4px -4px 10px rgba(255,255,255,.9) }
+.field { width: 100%; resize: none; border: none; border-radius: 20px; padding: 14px 16px; font-size: 16px; line-height: 1.6; color: #1F180E;
+  background: #F3EFE9; box-shadow: inset 3px 3px 8px rgba(94,82,70,.3), inset -1px -1px 2px #fff }
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 0 }
+.iconbtn { width: 44px; height: 44px; border: none; background: transparent; color: inherit; display: flex; align-items: center; justify-content: center; text-decoration: none }
+.banner { margin: 10px 16px 0; padding: 10px 14px; border-radius: 16px; font-size: 13px; line-height: 1.6; display: flex; justify-content: space-between; align-items: center; gap: 10px }
+.muted { opacity: .75 }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }

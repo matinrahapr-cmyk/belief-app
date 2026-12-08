@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}{% block body %}
+{% if session_id %}<p><a href="{{ url_for('admin.session_edit', sid=session_id) }}">← جلسه</a></p>{% endif %}
+<h2>{{ l.title if l else 'درس جدید' }}</h2>
+<form method="post" enctype="multipart/form-data" class="card"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<div class="row">
+{% if not l %}<div><label>شناسه (مثلاً p1-s01-l1)</label><input name="code" required></div>{% endif %}
+<div><label>عنوان</label><input name="title" value="{{ l.title if l else '' }}" required></div>
+<div><label>ترتیب</label><input name="sort" type="number" value="{{ l.sort if l else 0 }}" style="width:70px"></div>
+<div><label>مدت (ثانیه)</label><input name="duration_sec" type="number" value="{{ l.duration_sec if l and l.duration_sec else '' }}" style="width:110px"></div>
+</div>
+<label>فایل صوتی (m4a یا mp3، فشرده‌شده) {% if l and l.audio_file %}<span class="muted">فعلی: {{ l.audio_file }} · {{ (l.audio_bytes // 1024 // 1024) }} مگابایت</span>{% endif %}</label>
+<input type="file" name="audio" accept=".m4a,.mp3,.aac,.mp4,audio/*">
+<label>متن درس</label><textarea name="body">{{ l.body if l else '' }}</textarea>
+<p><button>ذخیره</button></p></form>
+{% endblock %}

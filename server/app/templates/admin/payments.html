@@ -1,0 +1,6 @@
+{% extends "admin/base.html" %}{% block body %}
+<h2>پرداخت‌ها</h2><div class="card"><table>
+<tr><th>تاریخ</th><th>شماره</th><th>پلن</th><th>مبلغ (ریال)</th><th>وضعیت</th><th>کد پیگیری</th></tr>
+{% for p in pays %}<tr><td>{{ fmt_date(p.created_at) }}</td><td><a href="{{ url_for('admin.user_detail', uid=p.user_id) }}">{{ p.phone }}</a></td><td>{{ p.plan }}</td><td>{{ fmt_rial(p.amount_rial) }}</td><td>{{ p.status }}</td><td>{{ p.ref_id or '—' }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">پرداختی نیست.</td></tr>{% endfor %}</table></div>
+{% endblock %}

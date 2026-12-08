@@ -1,0 +1,23 @@
+{% extends "admin/base.html" %}{% block body %}
+<h2>دروس <span class="muted">(نسخهٔ منتشرشده: {{ version }})</span></h2>
+<form method="post" action="{{ url_for('admin.publish') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<button>انتشار تغییرات برای کاربران</button></form>
+{% for ph in phases %}
+<div class="card">
+<form method="post" action="{{ url_for('admin.phase_save') }}" class="row">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ ph.p.id }}">
+<div><label>فاز <span class="muted">{{ ph.p.code }}</span></label><input name="title" value="{{ ph.p.title }}"></div>
+<div><label>ترتیب</label><input name="sort" type="number" value="{{ ph.p.sort }}" style="width:70px"></div>
+<label><input type="checkbox" name="published" {{ 'checked' if ph.p.published }}> منتشر</label><button>ذخیره</button></form>
+<table><tr><th>جلسه</th><th>درس‌ها</th><th>رایگان</th><th>منتشر</th></tr>
+{% for s in ph.sessions %}<tr><td><a href="{{ url_for('admin.session_edit', sid=s.id) }}">{{ s.title }}</a> <span class="muted">{{ s.code }}</span></td>
+<td>{{ s.n }}{% if s.no_audio %} <span class="tag expired">{{ s.no_audio }} بی‌صوت</span>{% endif %}</td>
+<td>{{ '✓' if s.is_free }}</td><td>{{ '✓' if s.published }}</td></tr>{% endfor %}</table>
+<p><a class="btn" href="{{ url_for('admin.session_edit', sid=None, phase_id=ph.p.id) }}">+ جلسهٔ جدید</a></p>
+</div>
+{% endfor %}
+<div class="card"><h3>فاز جدید</h3>
+<form method="post" action="{{ url_for('admin.phase_save') }}" class="row"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<div><label>شناسه (مثلاً p1)</label><input name="code" required></div><div><label>عنوان</label><input name="title" required></div>
+<div><label>ترتیب</label><input name="sort" type="number" value="0" style="width:70px"></div><button>افزودن</button></form></div>
+{% endblock %}

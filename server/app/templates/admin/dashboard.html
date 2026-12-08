@@ -1,0 +1,12 @@
+{% extends "admin/base.html" %}{% block body %}
+<h2>داشبورد</h2>
+<div class="stats">
+<div class="card"><span class="muted">کل کاربران</span><b>{{ s.users }}</b></div>
+<div class="card"><span class="muted">ثبت‌نام ۷ روز اخیر</span><b>{{ s.new_7d }}</b></div>
+<div class="card"><span class="muted">در دورهٔ رایگان</span><b>{{ s.in_trial }}</b></div>
+<div class="card"><span class="muted">اشتراک فعال</span><b>{{ s.subscribed }}</b></div>
+<div class="card"><span class="muted">تبدیل رایگان به پولی</span><b>{{ s.conversion }}</b></div>
+<div class="card"><span class="muted">درآمد ۳۰ روز (ریال)</span><b>{{ fmt_rial(s.revenue_30d) }}</b></div>
+</div>
+<p class="muted">پاسخ تمرین‌های کاربران فقط روی گوشی خودشان است و اینجا دیده نمی‌شود.</p>
+{% endblock %}

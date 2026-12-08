@@ -1,0 +1,6 @@
+{% extends "admin/base.html" %}{% block body %}
+<h2>گزارش تغییرات</h2><div class="card"><table>
+<tr><th>زمان</th><th>مدیر</th><th>کار</th><th>جزئیات</th></tr>
+{% for r in rows %}<tr><td>{{ fmt_date(r.at) }}</td><td>{{ r.admin }}</td><td>{{ r.action }}</td><td>{{ r.detail }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

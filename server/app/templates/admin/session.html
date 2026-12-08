@@ -1,0 +1,22 @@
+{% extends "admin/base.html" %}{% block body %}
+<p><a href="{{ url_for('admin.course') }}">← دروس</a></p>
+<h2>{{ s.title if s else 'جلسهٔ جدید' }}</h2>
+<form method="post" class="card"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<div class="row">
+{% if not s or not s.id %}<div><label>شناسه (مثلاً p1-s01)</label><input name="code" required></div>{% endif %}
+<div><label>عنوان</label><input name="title" value="{{ s.title if s else '' }}" required></div>
+<div><label>ترتیب</label><input name="sort" type="number" value="{{ s.sort if s else 0 }}" style="width:70px"></div>
+<div><label>فاصله از جلسهٔ قبل (ساعت)</label><input name="min_hours_after_prev" type="number" value="{{ s.min_hours_after_prev if s else 24 }}" style="width:90px"></div>
+<label><input type="checkbox" name="is_free" {{ 'checked' if s and s.is_free }}> رایگان برای همه</label>
+<label><input type="checkbox" name="published" {{ 'checked' if s and s.published }}> منتشر</label>
+</div>
+<label>تمرین (JSON) <span class="muted">نوع: journal / court / audit / compass / goal / method</span></label>
+<textarea name="exercise_json" dir="ltr" style="min-height:160px">{{ s.exercise_json if s else '' }}</textarea>
+<p><button>ذخیره</button></p></form>
+{% if s and s.id %}
+<div class="card"><h3>درس‌ها</h3><table><tr><th>درس</th><th>صوت</th><th>مدت</th></tr>
+{% for l in lessons %}<tr><td><a href="{{ url_for('admin.lesson_edit', lid=l.id) }}">{{ l.title }}</a> <span class="muted">{{ l.code }}</span></td>
+<td>{{ '✓' if l.audio_file else '—' }}</td><td>{{ (l.duration_sec // 60) ~ ' دقیقه' if l.duration_sec else '—' }}</td></tr>{% endfor %}</table>
+<p><a class="btn" href="{{ url_for('admin.lesson_edit', lid=None, session_id=s.id) }}">+ درس جدید</a></p></div>
+{% endif %}
+{% endblock %}
