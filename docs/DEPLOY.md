@@ -54,3 +54,12 @@ python scripts/create_admin.py matin owner  # رمز پنل را می‌پرسد
 ffmpeg -i input.wav -ac 1 -c:a aac -b:a 64k -af loudnorm=I=-16 p1-s01-l1.m4a
 ```
 بعد از پنل، صفحهٔ هر درس، فایل را آپلود کن. اگر آپلود فایل‌های بزرگ خطا داد، سقف آپلود هاست (LimitRequestBody) را از پشتیبانی بپرس.
+
+## Loading lesson content
+
+Each written day lives in `server/content/<code>.json` (text, summary cards, "more" notes, exercise, evening questions).
+Load or update it on the host, then upload the audio for each lesson in the admin panel:
+
+    python scripts/load_content.py content/p1-s01.json --publish
+
+Running it again updates the text and keeps any uploaded audio.

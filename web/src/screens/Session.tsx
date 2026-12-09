@@ -4,10 +4,11 @@ import { api, ApiError, errorText, type Lesson } from '../api'
 import { update, useData } from '../store'
 import { plan } from '../progress'
 import { fa, nowS } from '../fa'
+import { Day } from './Day'
 
 const ink = '#151515', muted = '#5B5B58'
 
-function Player({ lesson }: { lesson: Lesson }) {
+export function Player({ lesson }: { lesson: Lesson }) {
   const [src, setSrc] = useState<string | null>(null)
   const [err, setErr] = useState('')
   const ref = useRef<HTMLAudioElement>(null)
@@ -67,7 +68,7 @@ export function SessionView({ code }: { code: string }) {
         <span style={{ fontSize: 13, color: muted }}>{slot.phase.title}</span>
         <span style={{ width: 44 }} />
       </div>
-      <div style={{ padding: '8px 22px 24px', display: 'flex', flexDirection: 'column', gap: 18 }}>
+      {ex?.intention ? <Day slot={slot} session={s} /> : <div style={{ padding: '8px 22px 24px', display: 'flex', flexDirection: 'column', gap: 18 }}>
         <h1 style={{ margin: 0, fontSize: 26, fontWeight: 800, lineHeight: 1.35 }}>{s.title}</h1>
 
         {s.lessons.map(l => (
@@ -103,7 +104,7 @@ export function SessionView({ code }: { code: string }) {
           </button>
         </div>
         <p style={{ margin: 0, fontSize: 12, color: muted, textAlign: 'center' }}>پاسخ‌هایت فقط روی همین گوشی ذخیره می‌شود.</p>
-      </div>
+      </div>}
     </div>
   )
 }

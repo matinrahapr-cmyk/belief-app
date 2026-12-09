@@ -4,7 +4,8 @@ const TOKEN = 'belief.token'
 
 export type Access = { state: 'trial' | 'subscribed' | 'expired' | 'blocked'; access_until: number; trial_ends_at: number; days_left: number }
 export type Lesson = { code: string; title: string; duration_sec: number | null; has_audio: boolean; body?: string }
-export type Exercise = { type: string; title?: string; questions?: string[] } | null
+export type Card = { card?: string; more?: string; minutes?: number }
+export type Exercise = { type: string; title?: string; questions?: string[]; intention?: string; intro?: string; evening?: string[]; cards?: Record<string, Card> } | null
 export type Session = { code: string; title: string; is_free: boolean; locked: boolean; min_hours_after_prev: number; lessons: Lesson[]; exercise: Exercise }
 export type Phase = { code: string; title: string; sessions: Session[] }
 export type Course = { version: number; phases: Phase[]; access: Access }

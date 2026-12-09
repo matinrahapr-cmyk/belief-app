@@ -6,7 +6,8 @@ import type { Course } from './api'
 
 const db = createStore('belief', 'kv')
 
-export type Case = { id: string; at: number; charge: string; origin: string; pro: string; con: string; verdict: number; op: number }
+// verdict: 0 = moves me toward my values, 1 = away. before/after: how strongly I believe it, 0-100.
+export type Case = { id: string; at: number; charge: string; origin: string; pro: string; con: string; verdict: number; op: number; name?: string; before?: number; after?: number }
 export type Voice = { id: string; at: number; text: string; trap: number; hasAudio: boolean }
 export type Data = {
   progress: Record<string, { doneAt: number }>

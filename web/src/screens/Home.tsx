@@ -37,7 +37,7 @@ export function Home() {
       action = () => go('/court')
     } else { cta = 'درس امروز: ' + cur.s.title; action = () => go('/session/' + cur.s.code); note = cur.phase.title }
   }
-  const steps = cur ? ['گوش دادن درس', 'تمرین جلسه', 'باز شدن جلسهٔ بعد'] : []
+  const steps = cur ? ['نیت و لقمه‌ها', 'دادگاه', 'بازنگری شب'] : []
 
   return (
     <div className="screen" style={{ background: '#F1F1EF', color: '#151515', padding: '20px 22px 14px', justifyContent: 'space-between', gap: 14 }}>

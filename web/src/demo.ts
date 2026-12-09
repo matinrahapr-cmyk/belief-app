@@ -1,6 +1,8 @@
 // Demo mode (VITE_DEMO=1): no server. Everything runs in the browser so the app can be tried on GitHub Pages.
 // Login takes any mobile number with code 12345. Purchases are simulated. Nothing leaves the phone.
-import type { Access, Course, Plan } from './api'
+import type { Access, Course, Plan, Session } from './api'
+// Day 1 comes from the same content file the server loads, so the demo shows the real text.
+import day1 from '../../server/content/p1-s01.json'
 
 const DAY = 86400
 const now = () => Math.floor(Date.now() / 1000)
@@ -21,6 +23,17 @@ const plans: Plan[] = [
   { code: 'y1', title: 'سالانه', days: 365, price_rial: 15_000_000 },
 ]
 
+type Doc = { code: string; title: string; min_hours_after_prev?: number; exercise: Record<string, unknown>;
+  lessons: { code: string; title: string; minutes?: number; card?: string; more?: string; body: string }[] }
+function fromContent(d: Doc, open: boolean): Session {
+  const cards = Object.fromEntries(d.lessons.map(l => [l.code, { card: l.card, more: l.more, minutes: l.minutes }]))
+  return {
+    code: d.code, title: d.title, is_free: false, locked: !open, min_hours_after_prev: d.min_hours_after_prev ?? 24,
+    lessons: d.lessons.map(l => ({ code: l.code, title: l.title, duration_sec: (l.minutes || 0) * 60, has_audio: false, body: open ? l.body : undefined })),
+    exercise: open ? ({ ...d.exercise, cards } as Session['exercise']) : null,
+  }
+}
+
 function course(): Course {
   const open = access().state !== 'expired'
   const S = (code: string, title: string, opts: Partial<Course['phases'][0]['sessions'][0]> = {}) => ({
@@ -32,9 +45,9 @@ function course(): Course {
   return {
     version: 1, access: access(), phases: [
       { code: 'p1', title: 'دادگاه بیداری', sessions: [
-        S('d1', 'روز اول: نعمت انسان بودن', { is_free: true, locked: false }),
-        S('p1-s01', 'دادگاه باورها', { exercise: { type: 'court', title: 'دادستانِ خودت باش' } }),
-        S('p1-s02', 'معماری باور', { exercise: { type: 'journal', questions: ['کدام باور تو مثل یک قانون رفتار می‌کند؟', 'این قانون کجا به تو کمک کرده و کجا جلویت را گرفته؟'] } }),
+        S('d1', 'پیش‌درآمد: نعمت انسان بودن', { is_free: true, locked: false }),
+        fromContent(day1, open),
+        S('p1-s02', 'معماری باور', { min_hours_after_prev: 24, exercise: { type: 'journal', questions: ['کدام باور تو مثل یک قانون رفتار می‌کند؟', 'این قانون کجا به تو کمک کرده و کجا جلویت را گرفته؟'] } }),
         S('p1-s03', 'کالبدشناسی یک اعتیاد بیولوژیک'),
       ] },
       { code: 'p2', title: 'آزمایشگاه بازسازی', sessions: [S('p2-s01', 'معماری هویت'), S('p2-s02', 'قطب‌نمای هویت')] },

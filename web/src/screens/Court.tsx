@@ -4,12 +4,23 @@ import { fa, nowS } from '../fa'
 
 const ink = '#1F180E', muted = '#5E5246', bronze = '#7A6450'
 const S = [
-  { label: 'کیفرخواست', q: 'باور متهم را به شکل یک قانون بنویس.', hint: 'یک جملهٔ «اگر... پس...». مثلاً: «اگر اشتباه کنم، یعنی بی‌ارزشم.»', field: 'متن کیفرخواست', ph: 'اگر ... ، پس ...', key: 'charge' as const },
-  { label: 'تبارشناسی', q: 'این قانون را از کی و کجا گرفتی؟', hint: 'اولین باری که آن را شنیدی یا دیدی به یاد بیاور. صدای چه کسی است؟', field: 'ریشهٔ باور', ph: 'از کودکی، از ...', key: 'origin' as const },
-  { label: 'استماع شهود', q: 'شاهدها را احضار کن: له و علیه.', hint: 'ذهن فقط شواهد موافق را جمع می‌کند، پس برای ستون «علیه» بیشتر وقت بگذار.' },
-  { label: 'صدور حکم', q: 'حکم دادگاه چیست؟', hint: 'اگر باور ناکارآمد است، یکی از سه عملیات را انتخاب کن: توسعه، اصلاح یا انقباض.' },
+  { label: 'کیفرخواست', q: 'یک قانون ذهنی‌ات را بنویس که «باید»، «هرگز» یا «همیشه» دارد.', hint: 'آن را به شکل یک ادعا بنویس، نه حقیقت. مثلاً: «ادعا می‌شود که من باید در هر کاری بهترین باشم، وگرنه بازنده‌ام.»', field: 'متن کیفرخواست', ph: 'ادعا می‌شود که من باید ...', key: 'charge' as const },
+  { label: 'تبارشناسی', q: 'این قانون در کودکی، از چه چیزی محافظتت می‌کرد؟', hint: 'به سال‌های اول زندگی برگرد، حدود ۲ تا ۶ سالگی. به یک خاطره یا جملهٔ تکراری فکر کن. صدای چه کسی است؟ آن موقع چه دردی را از تو دور نگه می‌داشت؟', field: 'ریشه و انگیزهٔ این قانون', ph: 'وقتی بچه بودم ...', key: 'origin' as const },
+  { label: 'استماع شهود', q: 'چه شواهدی له و علیه آن داری؟', hint: 'ذهن فقط شواهد موافق را جمع می‌کند، پس ستون «علیه» مهم‌تر است. آزمون تاریخی: آیا این قانون در تمام زندگی‌ات، حتی یک بار، اشتباه درآمده؟' },
+  { label: 'صدور حکم', q: 'این باور تو را به ارزش‌هایت نزدیک می‌کند یا دور؟', hint: 'دنبال درست یا غلط نباش؛ بپرس به کارت می‌آید یا نه. اگر دورت می‌کند، با آن نجنگ. فقط نامش را بگذار.' },
 ]
-const VERDICTS = ['کارآمد', 'ناکارآمد', 'نیاز به اصلاح'], OPS = ['توسعه', 'اصلاح', 'انقباض']
+const VERDICTS = ['نزدیکم می‌کند', 'دورم می‌کند'], OPS = ['توسعه', 'اصلاح', 'انقباض']
+const nameOf = (charge: string) => `ذهنم دوباره دارد کیفرخواست قدیمیِ «${charge.trim().slice(0, 60)}» را می‌خواند.`
+
+function Rate({ label, value, onChange, disabled }: { label: string; value: number | undefined; onChange: (v: number) => void; disabled?: boolean }) {
+  return (
+    <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13, color: muted }}>
+      <span>{label}: <strong style={{ color: ink }}>{value === undefined ? '—' : fa(value) + '٪'}</strong></span>
+      <input type="range" min={0} max={100} step={5} value={value ?? 50} disabled={disabled} onChange={e => onChange(+e.target.value)}
+        aria-valuetext={value === undefined ? 'انتخاب نشده' : fa(value) + ' درصد'} style={{ width: '100%', accentColor: '#0E3E4A' }} />
+    </label>
+  )
+}
 const blank = (): Case => ({ id: uid(), at: 0, charge: '', origin: '', pro: '', con: '', verdict: -1, op: -1 })
 
 const pill = (on: boolean): React.CSSProperties => ({ minHeight: 44, borderRadius: 9999, fontSize: 14, fontWeight: 700, padding: '0 6px',
@@ -24,7 +35,8 @@ export function Court() {
   const caseNo = data.cases.length + (stamped ? 0 : 1)
   const s = S[st]
   const set = (k: keyof Case, v: string | number) => setC({ ...c, [k]: v })
-  const canNext = st === 0 ? c.charge.trim() : st === 1 ? c.origin.trim() : st === 2 ? c.con.trim() : c.verdict >= 0
+  const from = new URLSearchParams(location.hash.split('?')[1] || '').get('from')
+  const canNext = st === 0 ? c.charge.trim() && c.before !== undefined : st === 1 ? c.origin.trim() : st === 2 ? c.con.trim() : c.verdict >= 0 && c.after !== undefined && (c.verdict === 0 || (c.name || '').trim())
   const last = data.cases[data.cases.length - 1]
 
   async function next() {
@@ -45,7 +57,7 @@ export function Court() {
       {[...data.cases].reverse().map((x, i) => (
         <article key={x.id} style={{ padding: 14, borderRadius: 18, background: '#F3EFE9', display: 'flex', flexDirection: 'column', gap: 6 }}>
           <strong>پروندهٔ {fa(data.cases.length - i)}: «{x.charge}»</strong>
-          <span style={{ fontSize: 13, color: muted }}>حکم: {VERDICTS[x.verdict] ?? '—'}{x.op >= 0 ? ' · عملیات: ' + OPS[x.op] : ''} · {new Date(x.at * 1000).toLocaleDateString('fa-IR')}</span>
+          <span style={{ fontSize: 13, color: muted }}>{x.op >= 0 ? 'حکم: ' + ['کارآمد', 'ناکارآمد', 'نیاز به اصلاح'][x.verdict] + ' · عملیات: ' + OPS[x.op] : 'حکم: ' + (VERDICTS[x.verdict] ?? '—')}{x.before !== undefined && x.after !== undefined ? ` · باور: ${fa(x.before)}٪ ← ${fa(x.after)}٪` : ''} · {new Date(x.at * 1000).toLocaleDateString('fa-IR')}</span>
         </article>
       ))}
       {!data.cases.length && <p style={{ color: muted }}>هنوز پرونده‌ای بسته نشده.</p>}
@@ -85,6 +97,7 @@ export function Court() {
             <textarea className="field" rows={5} placeholder={s.ph} value={c[s.key]} onChange={e => set(s.key!, e.target.value)} />
           </label>
         )}
+        {st === 0 && <Rate label="الان چقدر این را باور داری؟" value={c.before} onChange={v => set('before', v)} />}
         {st === 2 && (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 10 }}>
             <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13, color: muted }}>شواهد له
@@ -99,21 +112,24 @@ export function Court() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div role="radiogroup" aria-label="حکم" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               <span style={{ fontSize: 13, color: muted }}>حکم</span>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,minmax(0,1fr))', gap: 6 }}>
-                {VERDICTS.map((l, i) => <button key={l} role="radio" aria-checked={c.verdict === i} disabled={stamped} onClick={() => set('verdict', i)} style={pill(c.verdict === i)}>{l}</button>)}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 6 }}>
+                {VERDICTS.map((l, i) => <button key={l} role="radio" aria-checked={c.verdict === i} disabled={stamped}
+                  onClick={() => setC({ ...c, verdict: i, name: i === 1 && !c.name ? nameOf(c.charge) : c.name })} style={pill(c.verdict === i)}>{l}</button>)}
               </div>
             </div>
-            <div role="radiogroup" aria-label="عملیات بازبینی" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <span style={{ fontSize: 13, color: muted }}>عملیات بازبینی</span>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,minmax(0,1fr))', gap: 6 }}>
-                {OPS.map((l, i) => <button key={l} role="radio" aria-checked={c.op === i} disabled={stamped} onClick={() => set('op', i)} style={pill(c.op === i)}>{l}</button>)}
-              </div>
-            </div>
+            {c.verdict === 1 && (
+              <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13, color: muted }}>نام‌گذاری (هر وقت این فکر آمد، همین را به خودت بگو)
+                <textarea className="field" rows={3} disabled={stamped} value={c.name || ''} onChange={e => set('name', e.target.value)} />
+              </label>
+            )}
+            {c.verdict >= 0 && <Rate label="بعد از این دادرسی، چقدر باورش داری؟" value={c.after} disabled={stamped} onChange={v => set('after', v)} />}
             {stamped && (
               <div role="status" style={{ alignSelf: 'center', marginTop: 6, padding: '12px 22px', border: `2px solid ${bronze}`, borderRadius: 14, color: bronze, fontWeight: 800, fontSize: 16, transform: 'rotate(-4deg)', textAlign: 'center', lineHeight: 1.5 }}>
                 مهر حکم<br /><span style={{ fontSize: 13, fontWeight: 500 }}>پروندهٔ {fa(caseNo)} بسته و بایگانی شد</span>
+                {c.before !== undefined && c.after !== undefined && <><br /><span style={{ fontSize: 13, fontWeight: 500 }}>باور: از {fa(c.before)}٪ به {fa(c.after)}٪</span></>}
               </div>
             )}
+            {stamped && from && <a href={'#/' + from} className="cta" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>بازگشت به جلسهٔ امروز</a>}
           </div>
         )}
       </div>

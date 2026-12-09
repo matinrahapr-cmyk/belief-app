@@ -246,5 +246,27 @@ class AdminTest(Base):
         self.assertEqual(bad.status_code, 400)
 
 
+class ContentTest(Base):
+    def test_load_day_one(self):
+        import importlib.util, json
+        spec = importlib.util.spec_from_file_location("lc", Path(__file__).parent.parent / "scripts" / "load_content.py")
+        lc = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(lc)
+        doc = json.loads((Path(__file__).parent.parent / "content" / "p1-s01.json").read_text(encoding="utf-8"))
+        conn = self.db()
+        lc.load(conn, doc, publish=True)
+        conn.execute("UPDATE lessons SET audio_file='x.m4a' WHERE code='p1-s01-l1'")
+        conn.commit()
+        lc.load(conn, doc, publish=True)  # a second run updates in place and keeps the audio
+        h = self.login()
+        s = self.c.get("/api/course", headers=h).json["phases"][0]["sessions"]
+        self.assertEqual([x["code"] for x in s], ["p1-s01"])
+        ex = s[0]["exercise"]
+        self.assertEqual(ex["type"], "court")
+        self.assertEqual(len(ex["evening"]), 3)
+        self.assertIn("p1-s01-l2", ex["cards"])
+        self.assertEqual([l["has_audio"] for l in s[0]["lessons"]], [True, False])
+
+
 if __name__ == "__main__":
     unittest.main()
